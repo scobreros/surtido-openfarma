@@ -1,0 +1,17 @@
+{
+  "name": "Surtido Eficiente - OpenFarma",
+  "short_name": "Surtido",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#1F4D46",
+  "theme_color": "#1F4D46",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

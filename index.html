@@ -7,510 +7,231 @@
 <meta http-equiv="Expires" content="0">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Surtido Eficiente · OpenFarma</title>
-<meta name="app-version" content="2026-08-14-03">
+<meta name="app-version" content="2026-12-31-02">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-512.png">
 <link rel="icon" href="icon-512.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Surtido">
-<meta name="theme-color" content="#1F4D46">
+<meta name="theme-color" content="#F2F5F4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+// tema claro/oscuro: se aplica antes de dibujar para que no parpadee
+try{ var t = localStorage.getItem('surtido-tema'); if(t) document.documentElement.dataset.theme = t; }catch(e){}
+</script>
 <style>
-  :root{
-    --bg:#F6F4EF;
-    --surface:#FFFFFF;
-    --ink:#1D231F;
-    --muted:#6E7568;
-    --muted-2:#9A9D91;
-    --primary:#1F4D46;
-    --primary-ink:#0F2C27;
-    --primary-light:#DEEBE6;
-    --accent:#E1613F;
-    --accent-light:#FBE4DA;
-    --border:#E7E2D6;
-    --radius:14px;
-    --shadow: 0 1px 2px rgba(20,30,25,.06), 0 6px 20px rgba(20,30,25,.05);
+:root{
+  --bg:#F2F5F4; --surface:#FFFFFF; --surface-2:#F7F9F8; --ink:#15302A; --muted:#5C6F69; --line:#DCE4E1;
+  --brand:#0F7A5A; --brand-ink:#FFFFFF; --brand-soft:#E1F1EA; --ok:#2C7A54;
+  --r-sm:8px; --r-md:12px; --r-lg:18px;
+  --font:"Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1714; --surface:#16211D; --surface-2:#1B2823; --ink:#E6EEEB; --muted:#93A59F; --line:#2A3833;
+    --brand:#3BBF8E; --brand-ink:#0B1A14; --brand-soft:#173329; --ok:#5CC48F;
+    color-scheme:dark;
   }
-  *{box-sizing:border-box;}
-  html,body{margin:0;padding:0;}
-  body{
-    background:var(--bg);
-    color:var(--ink);
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    -webkit-font-smoothing:antialiased;
-    padding-bottom:40px;
-    text-transform:uppercase;
-  }
-  .mono{font-family:'JetBrains Mono',monospace;}
+}
+:root[data-theme="dark"]{
+  --bg:#0E1714; --surface:#16211D; --surface-2:#1B2823; --ink:#E6EEEB; --muted:#93A59F; --line:#2A3833;
+  --brand:#3BBF8E; --brand-ink:#0B1A14; --brand-soft:#173329; --ok:#5CC48F;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;}
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums;}
+button,input,select{font:inherit;color:inherit;}
+button{cursor:pointer;}
+:focus-visible{outline:2px solid var(--brand);outline-offset:2px;}
 
-  /* ---------- HERO ---------- */
-  .hero{
-    position:relative;
-    background:var(--primary);
-    color:#fff;
-    padding:22px 20px 26px;
-    overflow:hidden;
-    isolation:isolate;
-  }
-  .hero::before{
-    content:"";
-    position:absolute; inset:0;
-    background:
-      repeating-linear-gradient(90deg,
-        rgba(255,255,255,.16) 0 2px,
-        transparent 2px 5px,
-        rgba(255,255,255,.10) 5px 6px,
-        transparent 6px 11px,
-        rgba(255,255,255,.16) 11px 14px,
-        transparent 14px 22px,
-        rgba(255,255,255,.09) 22px 24px,
-        transparent 24px 30px
-      );
-    opacity:.55;
-    z-index:0;
-    mask-image:linear-gradient(to bottom, black, transparent 92%);
-  }
-  .hero-inner{position:relative; z-index:1;}
-  .hero-eyebrow{
-    font-family:'JetBrains Mono',monospace;
-    font-size:11px; letter-spacing:.14em; text-transform:uppercase;
-    color:rgba(255,255,255,.72);
-    margin:0 0 6px;
-  }
-  .hero h1{
-    font-family:'Manrope',sans-serif;
-    font-weight:800;
-    font-size:26px;
-    line-height:1.1;
-    margin:0 0 4px;
-    letter-spacing:-.01em;
-  }
-  .hero p.sub{
-    margin:0;
-    font-size:13.5px;
-    color:rgba(255,255,255,.78);
-  }
-  .updated-pill{
-    display:inline-flex; align-items:center; gap:6px;
-    margin-top:14px;
-    background:rgba(255,255,255,.12);
-    border:1px solid rgba(255,255,255,.22);
-    padding:5px 10px 5px 8px;
-    border-radius:999px;
-    font-size:11.5px;
-    color:rgba(255,255,255,.92);
-  }
-  .updated-pill .dot{width:6px;height:6px;border-radius:50%;background:#7FE0B8;}
+/* Encabezado */
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);}
+.top-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:12px 16px;}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0;}
+.brand-mark{width:34px;height:34px;flex:none;display:block;border-radius:8px;}
+.brand h1{margin:0;font-size:17px;line-height:1.3;font-weight:700;letter-spacing:-.01em;white-space:nowrap;}
+.brand small{display:block;font-size:12px;color:var(--muted);font-weight:500;}
+.icon-btn{border:1px solid var(--line);background:var(--surface);border-radius:10px;height:40px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;color:var(--muted);padding:0;}
+.icon-btn svg{width:17px;height:17px;fill:currentColor;}
 
-  /* ---------- CONTROLS ---------- */
-  .controls{
-    padding:16px 16px 4px;
-    max-width:720px;
-    margin:0 auto;
-  }
-  .field-label{
-    font-size:11.5px;
-    font-weight:700;
-    text-transform:uppercase;
-    letter-spacing:.06em;
-    color:var(--muted);
-    margin:0 2px 6px;
-  }
-  .select-wrap{
-    position:relative;
-    margin-bottom:14px;
-  }
-  .select-wrap.big select{
-    font-family:'Manrope',sans-serif;
-    font-weight:700;
-    font-size:16.5px;
-    color:var(--primary-ink);
-    background:var(--surface);
-    border:1.5px solid var(--border);
-    box-shadow:var(--shadow);
-  }
-  select{
-    width:100%;
-    appearance:none;
-    -webkit-appearance:none;
-    background:var(--surface);
-    border:1.5px solid var(--border);
-    border-radius:var(--radius);
-    padding:12px 38px 12px 14px;
-    font-size:14.5px;
-    font-family:'Inter',sans-serif;
-    color:var(--ink);
-  }
-  select:focus{outline:2px solid var(--primary); outline-offset:1px;}
-  .select-wrap::after{
-    content:"";
-    position:absolute; right:14px; top:50%;
-    width:9px; height:9px;
-    border-right:2px solid var(--muted);
-    border-bottom:2px solid var(--muted);
-    transform:translateY(-65%) rotate(45deg);
-    pointer-events:none;
-  }
-  .pill-row{
-    display:flex; gap:8px;
-    overflow-x:auto;
-    padding:2px 2px 12px;
-    -ms-overflow-style:none;
-    scrollbar-width:none;
-  }
-  .pill-row::-webkit-scrollbar{display:none;}
-  .pill{
-    flex:0 0 auto;
-    font-size:13.5px;
-    font-weight:600;
-    color:var(--primary-ink);
-    background:var(--surface);
-    border:1.5px solid var(--border);
-    padding:8px 14px;
-    border-radius:999px;
-    white-space:nowrap;
-    cursor:pointer;
-    user-select:none;
-  }
-  .pill.active{
-    background:var(--primary);
-    border-color:var(--primary);
-    color:#fff;
-  }
-  .search-wrap{position:relative; margin-bottom:6px;}
-  .search-wrap input{
-    width:100%;
-    padding:12px 46px 12px 38px;
-    border-radius:var(--radius);
-    border:1.5px solid var(--border);
-    background:var(--surface);
-    font-size:14.5px;
-    color:var(--ink);
-    font-family:'Inter',sans-serif;
-  }
-  .search-wrap input:focus{outline:2px solid var(--primary); outline-offset:1px;}
-  .search-wrap svg{
-    position:absolute; left:12px; top:50%; transform:translateY(-50%);
-    color:var(--muted-2);
-  }
-  .scan-btn{
-    position:absolute; right:6px; top:50%; transform:translateY(-50%);
-    width:34px; height:34px;
-    border-radius:9px;
-    border:none;
-    background:var(--primary-light);
-    color:var(--primary);
-    display:flex; align-items:center; justify-content:center;
-    cursor:pointer;
-  }
-  .scan-btn:active{background:var(--primary); color:#fff;}
+main{max-width:760px;margin:0 auto;padding:16px 16px calc(40px + env(safe-area-inset-bottom,0px));}
 
-  .scan-modal{
-    display:none;
-    position:fixed; inset:0;
-    background:rgba(15,20,17,.92);
-    z-index:50;
-    flex-direction:column;
-  }
-  .scan-modal.open{display:flex;}
-  .scan-modal-head{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:16px 16px 10px;
-    color:#fff;
-  }
-  .scan-modal-head h2{
-    font-family:'Manrope',sans-serif;
-    font-size:15px; font-weight:700; margin:0;
-  }
-  .scan-close{
-    width:32px;height:32px;border-radius:50%;
-    background:rgba(255,255,255,.14);
-    border:none; color:#fff; font-size:18px;
-    display:flex;align-items:center;justify-content:center;
-    cursor:pointer;
-  }
-  #qr-reader{
-    flex:1;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:0 10px;
-  }
-  #qr-reader video, #qr-reader canvas{
-    border-radius:14px;
-  }
-  .scan-hint{
-    text-align:center;
-    color:rgba(255,255,255,.72);
-    font-size:12.5px;
-    padding:10px 24px 26px;
-  }
-  .scan-error{
-    color:#FBC7B8;
-    text-align:center;
-    font-size:13px;
-    padding:0 24px 20px;
-  }
+/* Filtros */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-bottom:14px;}
+.field-label{display:block;font-size:13px;font-weight:600;margin:0 0 7px;}
+.select-wrap{position:relative;margin-bottom:14px;}
+.panel .select-wrap:last-child{margin-bottom:0;}
+select{width:100%;appearance:none;-webkit-appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:12px 38px 12px 12px;font-size:16px;text-overflow:ellipsis;}
+.select-wrap.big select{font-weight:700;}
+.select-wrap::after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none;}
+.pill-row{display:flex;gap:6px;overflow-x:auto;margin:0 -16px 14px;padding:0 16px;scrollbar-width:none;}
+.pill-row::-webkit-scrollbar{display:none;}
+.pill{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;line-height:1.2;white-space:nowrap;cursor:pointer;user-select:none;}
+.pill.active{background:var(--brand);border-color:var(--brand);color:var(--brand-ink);}
 
-  /* ---------- SUMMARY ---------- */
-  .summary{
-    max-width:720px;
-    margin:6px auto 0;
-    padding:0 16px;
-    display:flex;
-    align-items:baseline;
-    justify-content:space-between;
-    gap:10px;
-  }
-  .summary .count{
-    font-family:'Manrope',sans-serif;
-    font-weight:800;
-    font-size:15px;
-    color:var(--primary-ink);
-  }
-  .summary .count span{color:var(--accent);}
-  .summary-right{
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-  .summary .branch-tag{
-    font-size:12px;
-    color:var(--muted);
-    text-align:right;
-  }
-  .download-btn{
-    display:flex;
-    align-items:center;
-    gap:5px;
-    background:var(--primary-light);
-    color:var(--primary-ink);
-    border:none;
-    border-radius:8px;
-    padding:6px 10px;
-    font-size:11.5px;
-    font-weight:700;
-    font-family:'Inter',sans-serif;
-    cursor:pointer;
-    text-transform:uppercase;
-    white-space:nowrap;
-  }
-  .download-btn:active{background:var(--primary); color:#fff;}
+/* Buscador */
+.search-wrap{position:relative;margin-bottom:14px;}
+.search-wrap input{width:100%;border:1px solid var(--line);background:var(--surface);border-radius:var(--r-md);padding:13px 54px 13px 40px;font-size:16px;text-overflow:ellipsis;}
+.search-wrap input::placeholder{color:var(--muted);opacity:1;}
+.search-wrap>svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none;}
+.scan-btn{position:absolute;right:5px;top:50%;transform:translateY(-50%);width:42px;height:40px;border-radius:9px;border:none;background:var(--brand);color:var(--brand-ink);display:grid;place-items:center;}
 
-  /* ---------- LIST ---------- */
-  .list{
-    max-width:720px;
-    margin:12px auto 0;
-    padding:0 16px;
-    display:flex;
-    flex-direction:column;
-    gap:10px;
-  }
-  .fab-card{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    box-shadow:var(--shadow);
-    overflow:hidden;
-  }
-  .fab-head{
-    display:flex;
-    align-items:center;
-    gap:12px;
-    padding:13px 14px;
-    cursor:pointer;
-  }
-  .fab-rank{
-    font-family:'JetBrains Mono',monospace;
-    font-size:11px;
-    color:var(--muted-2);
-    width:20px;
-    flex:0 0 auto;
-  }
-  .fab-main{flex:1; min-width:0;}
-  .fab-name{
-    font-weight:700;
-    font-size:14.5px;
-    color:var(--ink);
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
-  .fab-bar-track{
-    height:5px;
-    border-radius:3px;
-    background:var(--bg);
-    margin-top:6px;
-    overflow:hidden;
-  }
-  .fab-bar-fill{
-    height:100%;
-    background:var(--accent);
-    border-radius:3px;
-  }
-  .fab-counts{
-    flex:0 0 auto;
-    display:flex;
-    gap:10px;
-  }
-  .fab-count, .fab-carga{
-    font-family:'Manrope',sans-serif;
-    font-weight:800;
-    font-size:16px;
-    color:var(--primary-ink);
-    text-align:right;
-    min-width:34px;
-    line-height:1.15;
-  }
-  .fab-carga{color:var(--accent);}
-  .fab-count span, .fab-carga span{
-    display:block;
-    font-family:'Inter',sans-serif;
-    font-weight:600;
-    font-size:9.5px;
-    color:var(--muted-2);
-    text-transform:uppercase;
-    letter-spacing:.04em;
-  }
-  .prod-meta{
-    display:flex;
-    flex-direction:column;
-    align-items:flex-end;
-    gap:2px;
-    flex:0 0 auto;
-  }
-  .prod-carga{
-    font-family:'JetBrains Mono',monospace;
-    font-size:11px;
-    font-weight:700;
-    color:var(--accent);
-  }
-  .fab-chevron{
-    flex:0 0 auto;
-    width:9px;height:9px;
-    border-right:2px solid var(--muted-2);
-    border-bottom:2px solid var(--muted-2);
-    transform:rotate(-45deg);
-    transition:transform .15s ease;
-    margin-left:2px;
-  }
-  .fab-card.open .fab-chevron{transform:rotate(45deg);}
-  .fab-detail{
-    display:none;
-    border-top:1px solid var(--border);
-    background:#FCFBF8;
-  }
-  .fab-card.open .fab-detail{display:block;}
-  .prod-row{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
-    padding:10px 14px;
-    border-top:1px solid var(--border);
-  }
-  .prod-row:first-child{border-top:none;}
-  .prod-desc{
-    font-size:13px;
-    color:var(--ink);
-    line-height:1.3;
-  }
-  .prod-barcode{
-    font-family:'JetBrains Mono',monospace;
-    font-size:11.5px;
-    color:var(--muted);
-    flex:0 0 auto;
-    letter-spacing:.02em;
-  }
+/* Resumen */
+.summary{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px;margin-bottom:14px;}
+.sum-nums{display:flex;gap:28px;}
+.sum-nums div{font-size:13px;color:var(--muted);}
+.sum-nums strong{display:block;font-size:28px;line-height:1.15;color:var(--ink);font-weight:700;letter-spacing:-.02em;}
+.sum-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line);}
+.branch-tag{font-size:13.5px;font-weight:600;min-width:0;overflow-wrap:anywhere;}
+.download-btn{flex:none;display:inline-flex;align-items:center;gap:7px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);padding:10px 14px;font-size:14px;font-weight:700;}
+.download-btn:active{background:var(--brand-soft);}
 
-  /* flat search results */
-  .flat-card{
-    background:var(--surface);
-    border:1px solid var(--border);
-    border-radius:var(--radius);
-    box-shadow:var(--shadow);
-  }
-  .flat-card .prod-row{padding:12px 14px;}
-  .flat-fab-label{
-    font-size:11px;
-    color:var(--accent);
-    font-weight:700;
-    text-transform:uppercase;
-    letter-spacing:.04em;
-    margin-top:2px;
-  }
+/* Lista de fabricantes */
+.list{display:flex;flex-direction:column;gap:8px;}
+.fab-card,.flat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;}
+.fab-head{display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer;}
+.fab-main{flex:1;min-width:0;}
+.fab-name{font-weight:600;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.fab-bar-track{height:8px;background:var(--bg);border-radius:4px;overflow:hidden;margin-top:7px;}
+.fab-bar-fill{height:100%;background:var(--brand);border-radius:4px;}
+.fab-counts{flex:none;display:flex;gap:12px;}
+.fab-count,.fab-carga{font-weight:700;font-size:15px;line-height:1.2;text-align:right;min-width:30px;}
+.fab-carga{color:var(--brand);}
+.fab-count span,.fab-carga span{display:block;font-size:11px;font-weight:600;color:var(--muted);}
+.fab-chevron{flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(-45deg);transition:transform .15s;margin:0 4px 0 0;}
+.fab-card.open .fab-chevron{transform:rotate(45deg);}
+.fab-detail{display:none;border-top:1px solid var(--line);background:var(--surface-2);}
+.fab-card.open .fab-detail{display:block;}
+.prod-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 12px;border-top:1px solid var(--line);}
+.prod-row:first-child{border-top:none;}
+.prod-desc{font-size:14px;font-weight:500;line-height:1.3;overflow-wrap:anywhere;}
+.prod-meta{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;}
+.prod-barcode{font-size:12.5px;color:var(--muted);}
+.prod-carga{font-size:13.5px;font-weight:700;color:var(--brand);}
+.flat-fab-label{font-size:12.5px;color:var(--muted);font-weight:500;margin-top:2px;}
 
-  .empty{
-    text-align:center;
-    padding:50px 20px;
-    color:var(--muted);
-  }
-  .empty .big{
-    font-family:'Manrope',sans-serif;
-    font-weight:700;
-    color:var(--ink);
-    font-size:15px;
-    margin-bottom:6px;
-  }
-  .footer-note{
-    max-width:720px;
-    margin:24px auto 0;
-    padding:0 16px;
-    font-size:11.5px;
-    color:var(--muted-2);
-    text-align:center;
-  }
+.empty{text-align:center;padding:36px 16px;color:var(--muted);background:var(--surface);border:1px dashed var(--line);border-radius:var(--r-md);font-size:14px;}
+.empty .big{font-weight:700;color:var(--ink);font-size:17px;margin-bottom:4px;}
+.updated-pill{display:flex;align-items:center;justify-content:center;gap:7px;font-size:12.5px;color:var(--muted);margin-top:18px;}
+.updated-pill .dot{width:8px;height:8px;border-radius:50%;background:var(--ok);}
+
+/* Escáner */
+.scan-modal{display:none;position:fixed;inset:0;background:#0E1714;color:#E6EEEB;z-index:50;flex-direction:column;padding-top:env(safe-area-inset-top,0px);}
+.scan-modal.open{display:flex;}
+.scan-modal-head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid #2A3833;}
+.scan-modal-head h2{font-size:16px;font-weight:700;margin:0;}
+.scan-close{width:40px;height:40px;border-radius:10px;background:#16211D;border:1px solid #2A3833;color:#E6EEEB;font-size:17px;}
+#qr-reader{flex:1;display:flex;align-items:center;justify-content:center;padding:0 10px;}
+#qr-reader video,#qr-reader canvas{border-radius:var(--r-md);}
+.scan-hint{text-align:center;color:#93A59F;font-size:14px;padding:12px 24px calc(28px + env(safe-area-inset-bottom,0px));}
+.scan-hint.scan-error{color:#F2A29B;}
+@media (prefers-reduced-motion: reduce){*{transition:none !important;}}
+
+body,button,input,select,optgroup,option{text-transform:uppercase;}
+[hidden]{display:none !important;}
+.of-badge{flex:none;font-size:15px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:8px;padding:5px 10px;white-space:nowrap;}
+.prod-sub{font-size:12.5px;color:var(--muted);margin-top:3px;overflow-wrap:anywhere;}
+#d-soloPerfu .select-wrap{margin-bottom:14px !important;}
+.vig{font-size:12.5px;font-weight:600;color:var(--ink);margin-top:2px;}
+.prod-row.fin{opacity:.55;}
+.mas{padding:12px;text-align:center;font-size:13px;color:var(--muted);border-top:1px solid var(--line);}
+button.mas{display:block;width:100%;border:0;border-top:1px solid var(--line);background:none;color:var(--brand);font-weight:700;padding:14px;}
+.ver-ofertas{width:100%;display:flex;align-items:center;gap:12px;border:none;border-radius:var(--r-lg);background:var(--brand);color:var(--brand-ink);padding:14px 16px;margin-bottom:14px;text-align:left;font-weight:700;font-size:15.5px;}
+.ver-ofertas svg{flex:none;}
+.ver-ofertas span{flex:1;}
 </style>
 </head>
 <body>
 
-<div class="hero">
-  <div class="hero-inner">
-    <p class="hero-eyebrow">OpenFarma · Perfumería</p>
-    <h1>Surtido Eficiente</h1>
-    <p class="sub">Qué productos, de qué fabricantes, tiene cada sucursal</p>
-    <div class="updated-pill" id="updatedPill" style="display:none"><span class="dot"></span></div>
+<header class="top">
+  <div class="top-in">
+    <button class="icon-btn" id="volverBtn" type="button" hidden aria-label="Volver al surtido"><svg viewBox="0 0 24 24"><path d="M15.4 7.4 14 6l-6 6 6 6 1.4-1.4L10.8 12z"/></svg></button>
+    <div class="brand">
+      <img class="brand-mark" src="icon-512.png" alt="" width="34" height="34">
+      <div><h1 id="titulo">Surtido Eficiente</h1><small id="subtitulo">OpenFarma</small></div>
+    </div>
+    <button class="icon-btn" id="themeBtn" type="button" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema claro u oscuro"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.5 0-1-.1-1.4A5.5 5.5 0 0 1 13.4 3.1 9 9 0 0 0 12 3z"/></svg></button>
   </div>
-</div>
+</header>
 
-<div class="controls">
-  <p class="field-label">Sucursal</p>
-  <div class="select-wrap big">
-    <select id="sucursalSelect"></select>
+<main id="vistaSurtido">
+  <button class="ver-ofertas" id="ofertasBtn" type="button">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1"/></svg>
+    <span>Ver ofertas del mes</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 6 15 12 9 18"/></svg>
+  </button>
+  <div class="controls">
+    <div class="panel">
+      <label class="field-label" for="sucursalSelect">Sucursal</label>
+      <div class="select-wrap big">
+        <select id="sucursalSelect"></select>
+      </div>
+
+      <span class="field-label">Categoría</span>
+      <div class="pill-row" id="categoriaPills"></div>
+
+      <label class="field-label" for="departamentoSelect">Departamento</label>
+      <div class="select-wrap">
+        <select id="departamentoSelect"></select>
+      </div>
+    </div>
+
+    <div class="search-wrap">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input id="searchInput" type="text" placeholder="Buscar producto o código" aria-label="Buscar producto o código de barras">
+      <button class="scan-btn" id="scanBtn" type="button" aria-label="Escanear código de barras">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="7" y2="12.01"/><line x1="11" y1="8" x2="11" y2="16"/><line x1="14" y1="8" x2="14" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/></svg>
+      </button>
+    </div>
   </div>
 
-  <p class="field-label">Categoría</p>
-  <div class="pill-row" id="categoriaPills"></div>
-
-  <p class="field-label">Departamento</p>
-  <div class="select-wrap">
-    <select id="departamentoSelect"></select>
+  <div class="summary">
+    <div class="sum-nums" id="summaryCount"></div>
+    <div class="sum-foot">
+      <div class="branch-tag" id="summaryBranch"></div>
+      <button class="download-btn" id="downloadBtn" type="button" aria-label="Descargar CSV">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Descargar
+      </button>
+    </div>
   </div>
 
+  <div class="list" id="list"></div>
+
+  <div class="updated-pill" id="updatedPill" style="display:none"><span class="dot"></span><span id="updatedText"></span></div>
+</main>
+
+<main id="vistaOfertas" hidden>
+  <div class="panel">
+    <span class="field-label">Rubro</span>
+    <div class="pill-row" id="d-rubros"></div>
+    <div id="d-soloPerfu" hidden>
+      <span class="field-label">Categoría</span>
+      <div class="pill-row" id="d-cats"></div>
+      <label class="field-label" for="d-dep" id="d-depLabel">Departamento</label>
+      <div class="select-wrap"><select id="d-dep"></select></div>
+    </div>
+    <label class="field-label" for="d-oferta">Oferta</label>
+    <div class="select-wrap"><select id="d-oferta"></select></div>
+  </div>
   <div class="search-wrap">
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-    <input id="searchInput" type="text" placeholder="Buscar producto o código de barras…">
-    <button class="scan-btn" id="scanBtn" type="button" aria-label="Escanear código de barras">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="7" y2="12.01"/><line x1="11" y1="8" x2="11" y2="16"/><line x1="14" y1="8" x2="14" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/></svg>
-    </button>
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <input id="d-q" type="text" placeholder="Buscar producto o código" aria-label="Buscar producto o código de barras">
+    <button class="scan-btn" id="d-scanBtn" type="button" aria-label="Escanear código de barras"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><line x1="7" y1="12" x2="7" y2="12.01"/><line x1="11" y1="8" x2="11" y2="16"/><line x1="14" y1="8" x2="14" y2="16"/><line x1="17" y1="8" x2="17" y2="16"/></svg></button>
   </div>
-</div>
-
-<div class="summary">
-  <div class="count" id="summaryCount">–</div>
-  <div class="summary-right">
-    <div class="branch-tag" id="summaryBranch"></div>
-    <button class="download-btn" id="downloadBtn" type="button" aria-label="Descargar CSV">
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      Descargar
-    </button>
+  <div class="summary">
+    <div class="sum-foot" style="margin:0;padding:0;border:0">
+      <div class="sum-nums" id="d-num"></div>
+      <button class="download-btn" id="d-bajar" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Descargar</button>
+    </div>
   </div>
-</div>
-
-<div class="list" id="list"></div>
+  <div class="list" id="d-list"><div class="empty"><div class="big">Cargando datos…</div></div></div>
+</main>
 
 <div class="scan-modal" id="scanModal">
   <div class="scan-modal-head">
@@ -520,8 +241,6 @@
   <div id="qr-reader"></div>
   <div class="scan-hint" id="scanHint">Apuntá la cámara al código de barras del producto</div>
 </div>
-
-<p class="footer-note">Datos internos OpenFarma · uso exclusivo del equipo de supervisión</p>
 
 <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
@@ -690,11 +409,19 @@ function fmtInt(n){ return n.toLocaleString('es-AR'); }
 function render(){
   const filtered = computeFiltered();
   const totalCarga = filtered.reduce((s,e)=>s+e.carga,0);
-  summaryCount.innerHTML = `<span>${filtered.length}</span> referencia${filtered.length===1?'':'s'} · <span>${fmtInt(totalCarga)}</span> u. de carga`;
+  summaryCount.innerHTML = `<div><strong>${fmtInt(filtered.length)}</strong>referencia${filtered.length===1?'':'s'}</div><div><strong>${fmtInt(totalCarga)}</strong>unidades de carga</div>`;
   summaryBranch.textContent = state.sucursal==='__ALL__' ? 'Todas las sucursales' : state.sucursal;
 
   if(filtered.length===0){
-    listEl.innerHTML = `<div class="empty"><div class="big">Sin resultados</div>No hay productos que coincidan con estos filtros.</div>`;
+    if(state.search){
+      // se aclara dónde se buscó, porque la búsqueda respeta los filtros elegidos
+      const donde = [state.sucursal==='__ALL__' ? 'Todas las sucursales' : state.sucursal];
+      if(state.categoria!==null) donde.push(categorias[state.categoria]);
+      if(state.departamento!==null) donde.push(departamentos[state.departamento]);
+      listEl.innerHTML = `<div class="empty"><div class="big">Producto Fuera del Surtido</div>Buscado en: ${escapeHtml(donde.join(' · '))}</div>`;
+    } else {
+      listEl.innerHTML = `<div class="empty"><div class="big">Sin resultados</div>No hay productos que coincidan con estos filtros.</div>`;
+    }
     return;
   }
 
@@ -730,7 +457,7 @@ function renderByFabricante(filtered){
   });
   const maxCount = entries.length ? Math.max(...entries.map(([,items])=>items.length)) : 1;
 
-  listEl.innerHTML = entries.map(([fi, items], rank)=>{
+  listEl.innerHTML = entries.map(([fi, items])=>{
     const name = fi>=0 ? fabricantes[fi] : 'Sin fabricante';
     const pct = Math.max(6, Math.round(items.length/maxCount*100));
     const isOpen = state.openFab.has(fi);
@@ -743,7 +470,6 @@ function renderByFabricante(filtered){
     return `
     <div class="fab-card${isOpen?' open':''}" data-fab="${fi}">
       <div class="fab-head" onclick="toggleFab(${fi})">
-        <div class="fab-rank">${String(rank+1).padStart(2,'0')}</div>
         <div class="fab-main">
           <div class="fab-name">${escapeHtml(name)}</div>
           <div class="fab-bar-track"><div class="fab-bar-fill" style="width:${pct}%"></div></div>
@@ -873,6 +599,7 @@ function buildDataFromRows(rows, headers){
 }
 
 function showLoadError(msg){
+  avisoOfertas('No se pudieron cargar los datos', 'Revisá tu conexión a internet.');
   document.querySelector('.controls').style.display='none';
   document.querySelector('.summary').style.display='none';
   document.getElementById('list').innerHTML = `<div class="empty"><div class="big">No se pudieron cargar los datos</div>${msg}</div>`;
@@ -886,7 +613,7 @@ function showUpdatedLabel(){
   const label = (DATA && DATA.updatedLabel) || httpLastModified;
   if(!el) return;
   if(label){
-    el.textContent = 'Datos actualizados: ' + label;
+    document.getElementById('updatedText').textContent = 'Datos actualizados: ' + label;
     el.style.display = '';
   } else {
     el.style.display = 'none';
@@ -925,88 +652,44 @@ if(!CSV_URL){
       const headers = parsed.meta.fields || [];
       DATA = buildDataFromRows(parsed.data, headers);
       startApp();
+      cargarOfertas(parsed.data, headers);
+      mostrarVista();
     })
     .catch(err=>{
       showLoadError('Revisá tu conexión a internet o si el link de la planilla sigue vigente. (' + err.message + ')');
     });
 }
-const scanModal = document.getElementById('scanModal');
-const scanClose = document.getElementById('scanClose');
-const scanHint = document.getElementById('scanHint');
-let html5QrCode = null;
-let scanning = false;
-
-function openScanner(){
-  scanModal.classList.add('open');
-  scanHint.textContent = 'Apuntá la cámara al código de barras del producto';
-  scanHint.classList.remove('scan-error');
-
-  if(typeof Html5Qrcode === 'undefined'){
-    scanHint.textContent = 'No se pudo cargar el lector de cámara (revisá tu conexión a internet).';
-    return;
-  }
-
-  html5QrCode = new Html5Qrcode('qr-reader', {
-    formatsToSupport: [
-      Html5QrcodeSupportedFormats.EAN_13,
-      Html5QrcodeSupportedFormats.EAN_8,
-      Html5QrcodeSupportedFormats.UPC_A,
-      Html5QrcodeSupportedFormats.UPC_E,
-      Html5QrcodeSupportedFormats.CODE_128,
-      Html5QrcodeSupportedFormats.CODE_39
-    ],
-    verbose:false
-  });
-
-  const scanConfig = { fps: 10, qrbox: { width: 260, height: 140 } };
-  const onSuccess = (decodedText)=>{
-    if(!scanning) return;
-    scanning = false;
-    searchInput.value = decodedText;
-    state.search = decodedText.trim().toLowerCase();
-    render();
-    closeScanner();
-  };
-  const onFail = ()=>{ /* frame sin resultado, ignorar */ };
-  const onError = ()=>{
-    scanHint.textContent = 'No se pudo acceder a la cámara. Revisá los permisos de cámara en el navegador (en iPhone: Ajustes → Safari → Cámara).';
-    scanHint.classList.add('scan-error');
-  };
-
-  // Safari/iOS suele rechazar "facingMode: environment" directo; probamos en cascada
-  // hasta encontrar un método que funcione, sin que el usuario note la diferencia.
-  html5QrCode.start({ facingMode: { exact: 'environment' } }, scanConfig, onSuccess, onFail)
-    .then(()=>{ scanning = true; })
-    .catch(()=>{
-      html5QrCode.start({ facingMode: 'environment' }, scanConfig, onSuccess, onFail)
-        .then(()=>{ scanning = true; })
-        .catch(()=>{
-          Html5Qrcode.getCameras()
-            .then(devices=>{
-              if(devices && devices.length){
-                const backCam = devices[devices.length - 1];
-                html5QrCode.start(backCam.id, scanConfig, onSuccess, onFail)
-                  .then(()=>{ scanning = true; })
-                  .catch(onError);
-              } else {
-                onError();
-              }
-            })
-            .catch(onError);
-        });
-    });
-}
-
-function closeScanner(){
-  scanModal.classList.remove('open');
-  scanning = false;
-  if(html5QrCode){
-    html5QrCode.stop().then(()=>html5QrCode.clear()).catch(()=>{});
+// ---- escáner (compartido por surtido y ofertas) ----
+let lector = null;
+const apagar = l => { try{ l.stop().then(()=>l.clear()).catch(()=>{}); }catch(e){} };
+function cerrarScan(){ document.getElementById('scanModal').classList.remove('open'); if(lector){ const l=lector; lector=null; apagar(l); } }
+async function openScanner(alLeer){
+  const hint = document.getElementById('scanHint');
+  document.getElementById('scanModal').classList.add('open'); hint.classList.remove('scan-error');
+  hint.textContent = 'Apuntá la cámara al código de barras del producto';
+  if(typeof Html5Qrcode==='undefined'){ hint.textContent='No se pudo cargar el lector de cámara (revisá tu conexión a internet).'; return; }
+  const F = Html5QrcodeSupportedFormats;
+  const l = lector = new Html5Qrcode('qr-reader',{formatsToSupport:[F.EAN_13,F.EAN_8,F.UPC_A,F.UPC_E,F.CODE_128,F.CODE_39],verbose:false});
+  const ok = t=>{ if(lector!==l) return; cerrarScan(); alLeer(t); };
+  const probar = cam => l.start(cam,{fps:10,qrbox:{width:260,height:140}},ok,()=>{});
+  try{
+    try{ await probar({facingMode:{exact:'environment'}}); }
+    catch(e){ if(lector!==l) return;
+      try{ await probar({facingMode:'environment'}); }
+      catch(e2){ if(lector!==l) return; const c=await Html5Qrcode.getCameras(); await probar(c[c.length-1].id); } }
+    if(lector!==l) apagar(l); // se cerró mientras la cámara abría
+  }catch(e){
+    if(lector!==l) return;
+    hint.textContent='No se pudo acceder a la cámara. Revisá los permisos en el navegador (en iPhone: Ajustes → Safari → Cámara).';
+    hint.classList.add('scan-error');
   }
 }
-
-scanBtn.addEventListener('click', openScanner);
-scanClose.addEventListener('click', closeScanner);
+document.getElementById('scanClose').addEventListener('click', cerrarScan);
+document.getElementById('scanBtn').addEventListener('click', ()=>openScanner(t=>{
+  searchInput.value = t;
+  state.search = t.trim().toLowerCase();
+  render();
+}));
 
 // ---- exportar CSV con los filtros aplicados ----
 function csvEscape(v){
@@ -1051,6 +734,230 @@ function exportCSV(){
 }
 
 document.getElementById('downloadBtn').addEventListener('click', exportCSV);
+
+// ======================================================
+// OFERTAS DEL MES
+// Se leen de la misma planilla del surtido, en columnas aparte (desde la L):
+// Rubro | Categoria | Fecha Inicio | Fecha Fin | Cod.Bar. | depto | Producto | Of Cliente
+// La app las ubica por la columna "Rubro", así que no importa en qué letra empiecen.
+// ======================================================
+let tituloOfertas = '';
+function avisoOfertas(titulo, detalle){
+  document.getElementById('d-list').innerHTML = `<div class="empty"><div class="big">${escapeHtml(titulo)}</div>${escapeHtml(detalle)}</div>`;
+  document.querySelectorAll('#vistaOfertas > .panel, #vistaOfertas > .search-wrap, #vistaOfertas > .summary').forEach(e=>{ e.hidden = true; });
+}
+function cargarOfertas(datos, campos){
+  try{
+    const ini = campos.findIndex(c=>normKey(c)==='RUBRO');
+    if(ini<0) return avisoOfertas('No hay ofertas cargadas', 'Falta pegar las ofertas en la planilla de datos.');
+    const cols = campos.slice(ini);
+    const filas = datos.filter(r=>r[cols[0]]).map(r=>cols.map(c=>r[c]));
+    iniciarOfertas([cols, ...filas]);
+  }catch(e){ avisoOfertas('No se pudieron leer las ofertas', e.message); }
+}
+function iniciarOfertas(filasOfertas){
+const $ = id => document.getElementById('d-'+id);
+const esc = s => String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const may = s => String(s==null?'':s).trim().toUpperCase();
+const norm = s => String(s==null?'':s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+const MESES = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const CATS = ['DERMO','MAQUILLAJE','MASIVO','FRAGANCIAS','ELECTRO'];
+
+// ---- lectura de las columnas de ofertas ----
+// Columnas: Rubro | Categoria | Fecha Inicio | Fecha Fin | Cod.Bar. | depto | Producto | Of Cliente
+function textoOferta(v){
+  const s = norm(v).replace(/\s+/g,' ');
+  const nx = s.match(/^(\d+)\s*x\s*(\d+)/);           // 2x1, 3X2, 2x1%
+  if(nx) return nx[1]+'X'+nx[2];
+  const p = s.match(/^(\d*[.,]?\d+)\s*(%?)$/);         // 25%, 25,00%, 0.25, 0,25
+  if(!p) return may(v);
+  const n = parseFloat(p[1].replace(',','.'));
+  return Math.round(p[2] || n>1 ? n : n*100)+'%';
+}
+function leerFecha(v){ // dd/mm/aaaa o aaaa-mm-dd -> aaaammdd
+  const s = String(v||'').trim();
+  let x = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if(x) return +x[1]*10000 + +x[2]*100 + +x[3];
+  x = s.match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{2,4})/);
+  if(!x) return null;
+  return (+x[3]<100 ? 2000 + +x[3] : +x[3])*10000 + +x[2]*100 + +x[1];
+}
+function leerOfertas(filas){
+  const hi = filas.findIndex(f=>f.some(c=>norm(c)==='producto'));
+  if(hi<0) throw new Error('No se encontró la columna Producto en la planilla de ofertas.');
+  const H = filas[hi].map(norm);
+  const col = (...n)=>H.findIndex(h=>n.some(x=>h===x || (x.endsWith('*') && h.startsWith(x.slice(0,-1)))));
+  const cR=col('rubro'), cC=col('categoria'), cE=col('cod.bar*','cod bar*','codigo de barra*','ean'), cP=col('producto'),
+    cO=col('of cliente','oferta'), cD=col('depto','departamento'), cI=col('fecha inicio','inicio','desde'), cF=col('fecha fin','fin','hasta');
+  if(cE<0 || cO<0 || cR<0) throw new Error('Faltan columnas (Rubro, Cod.Bar. u Of Cliente) en la planilla de ofertas.');
+  const porClave = new Map(), meses = {};
+  filas.slice(hi+1).forEach(f=>{
+    const ean = String(f[cE]||'').trim(), of = String(f[cO]||'').trim();
+    if(!ean || !of) return;
+    const farma = norm(f[cR]).startsWith('farma');
+    let cat = '', dep = '';
+    if(!farma){
+      dep = may(f[cD]) || 'SIN DEPARTAMENTO';
+      cat = may(f[cC]) || 'MASIVO';
+      // fragancias y electro vienen dentro de Masivo: se separan por el departamento
+      if(cat==='MASIVO') cat = dep.startsWith('FRAGANCIA') ? 'FRAGANCIAS' : dep.startsWith('ELECTRO') ? 'ELECTRO' : cat;
+    }
+    const p = { ean, nom:may(f[cP]), of:textoOferta(of), rubro:farma?'FARMACIA':'PERFUMERÍA', cat, dep,
+      ini:cI>=0?leerFecha(f[cI]):null, fin:cF>=0?leerFecha(f[cF]):null };
+    if(p.fin){ const m=Math.floor(p.fin/100); meses[m]=(meses[m]||0)+1; }
+    const k = ean+'|'+p.of, prev = porClave.get(k);
+    if(prev){ // mismo producto y misma oferta repetidos: queda uno con la vigencia más amplia
+      if(p.ini && prev.ini) prev.ini = Math.min(prev.ini,p.ini);
+      if(p.fin && prev.fin) prev.fin = Math.max(prev.fin,p.fin);
+    } else { p.hay = norm(p.nom); p.cod = ean.replace(/^0+/,''); porClave.set(k,p); }
+  });
+  // el mes sale de la fecha de fin que más se repite
+  const ms = Object.keys(meses).sort((a,b)=>meses[b]-meses[a])[0];
+  const y = Math.floor(ms/100), m = ms%100;
+  return { mes: ms ? MESES[m-1]+' '+y : '', finMes: ms ? ms*100+new Date(y,m,0).getDate() : 0,
+    prods:[...porClave.values()].sort((a,b)=>a.nom.localeCompare(b.nom)) };
+}
+
+const D = leerOfertas(filasOfertas);
+const CATS_HAY = [...new Set(D.prods.map(p=>p.cat).filter(Boolean))]
+  .sort((a,b)=>(CATS.indexOf(a)+1||99)-(CATS.indexOf(b)+1||99) || a.localeCompare(b));
+const S = { rubro:'', cat:'', dep:'', of:'', q:'', abiertos:new Set() };
+const LIM = 200;
+tituloOfertas = D.mes;
+
+const ordenOf = o => /^\d+X\d+$/.test(o) ? 0 : /^\d+%$/.test(o) ? 1000-parseInt(o) : 500;
+const cmpOf = (a,b)=> ordenOf(a)-ordenOf(b) || a.localeCompare(b);
+const cumple = (p, sin)=> (sin==='rubro'||!S.rubro||p.rubro===S.rubro) && (!S.cat||p.cat===S.cat)
+  && (sin==='dep'||!S.dep||p.cat+'|'+p.dep===S.dep) && (sin==='of'||!S.of||p.of===S.of);
+const hoy = ()=>{ const d=new Date(); return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate(); };
+const dm = n => String(n%100).padStart(2,'0')+'/'+String(Math.floor(n/100)%100).padStart(2,'0');
+function vigencia(p){
+  if(p.fin && p.fin<hoy()) return 'Terminó el '+dm(p.fin);
+  const falta = p.ini && p.ini>hoy(), corta = p.fin && p.fin!==D.finMes;
+  if(falta && corta) return 'Del '+dm(p.ini)+' al '+dm(p.fin);
+  return falta ? 'Desde el '+dm(p.ini) : corta ? 'Hasta el '+dm(p.fin) : '';
+}
+function filtrados(){
+  const palabras = norm(S.q).split(/\s+/).filter(Boolean);
+  const cod = /^\d{4,}$/.test(S.q.trim()) ? S.q.trim().replace(/^0+/,'') : null;
+  return D.prods.filter(p=>cumple(p) && (!palabras.length || (cod && p.cod.includes(cod)) || palabras.every(w=>p.hay.includes(w))));
+}
+function pastillas(el, ops, val, fn){
+  el.innerHTML = '';
+  ops.forEach(([v,t])=>{
+    const b = document.createElement('button');
+    b.type='button'; b.className='pill'+(v===val?' active':''); b.textContent=t;
+    b.setAttribute('aria-pressed', v===val);
+    b.onclick = ()=>fn(v); el.appendChild(b);
+  });
+}
+function filtros(){
+  pastillas($('rubros'), [['','Todos'],['FARMACIA','Farmacia'],['PERFUMERÍA','Perfumería']], S.rubro, v=>{ S.rubro=v; S.cat=''; S.dep=''; cambio(); });
+  $('soloPerfu').hidden = S.rubro!=='PERFUMERÍA';
+  pastillas($('cats'), [['','Todas'],...CATS_HAY.map(c=>[c,c])], S.cat, v=>{ S.cat=v; S.dep=''; cambio(); });
+  // departamento (en Dermo la planilla trae laboratorio)
+  const dermo = S.cat==='DERMO';
+  $('depLabel').textContent = dermo ? 'Laboratorio' : 'Departamento';
+  const g = {};
+  D.prods.forEach(p=>{ if(p.cat && cumple(p,'dep')) (g[p.cat]=g[p.cat]||new Set()).add(p.dep); });
+  if(S.dep){ const [c,...r]=S.dep.split('|'); (g[c]=g[c]||new Set()).add(r.join('|')); }
+  $('dep').innerHTML = `<option value="">${dermo?'TODOS LOS LABORATORIOS':'TODOS LOS DEPARTAMENTOS'}</option>` + CATS_HAY.filter(c=>g[c]).map(c=>{
+    const o = [...g[c]].sort((a,b)=>a.localeCompare(b)).map(d=>`<option value="${esc(c+'|'+d)}">${esc(d)}</option>`).join('');
+    return S.cat ? o : `<optgroup label="${c==='DERMO'?'DERMO (LABORATORIOS)':esc(c)}">${o}</optgroup>`;
+  }).join('');
+  $('dep').value = S.dep;
+  const n = {};
+  D.prods.forEach(p=>{ if(cumple(p,'of')) n[p.of]=(n[p.of]||0)+1; });
+  if(S.of && !n[S.of]) n[S.of]=0;
+  $('oferta').innerHTML = '<option value="">TODAS LAS OFERTAS</option>' + Object.keys(n).sort(cmpOf).map(o=>`<option value="${esc(o)}">${esc(o)} (${n[o]})</option>`).join('');
+  $('oferta').value = S.of;
+}
+function fila(p){
+  const v = vigencia(p), fin = v.startsWith('Terminó');
+  return `<div class="prod-row${fin?' fin':''}"><div><div class="prod-desc">${esc(p.nom)}</div><div class="prod-sub">${esc(p.ean)}</div>${v?`<div class="vig">${v}</div>`:''}</div><div class="of-badge">${esc(p.of)}</div></div>`;
+}
+// los productos se agregan de a tandas para que no se trabe el celular
+const filas = (it, desde)=> it.slice(desde,desde+LIM).map(fila).join('')
+  + (it.length>desde+LIM ? `<button type="button" class="mas" data-desde="${desde+LIM}">Ver más (faltan ${(it.length-desde-LIM).toLocaleString('es-AR')})</button>` : '');
+let grupos = [];
+function render(){
+  const f = filtrados();
+  $('num').innerHTML = `<div><strong>${f.length.toLocaleString('es-AR')}</strong>producto${f.length===1?'':'s'} en oferta</div>`;
+  if(!f.length){
+    const donde = [S.rubro, S.cat, S.dep.split('|').slice(1).join('|'), S.of].filter(Boolean).join(' · ');
+    $('list').innerHTML = `<div class="empty"><div class="big">${S.q?'Producto Sin Oferta':'Sin resultados'}</div>${donde?'Buscado en: '+esc(donde):'No está en las dinámicas del mes.'}</div>`;
+    return;
+  }
+  if(S.q){
+    $('list').innerHTML = `<div class="flat-card">${f.slice(0,LIM).map(fila).join('')}${f.length>LIM?`<div class="mas">Se muestran ${LIM} de ${f.length}. Seguí escribiendo para acotar.</div>`:''}</div>`;
+    return;
+  }
+  // se agrupa por oferta; si ya se eligió una oferta, por departamento o laboratorio
+  const m = new Map();
+  f.forEach(p=>{ const k = S.of ? (p.dep||'FARMACIA') : p.of; if(!m.has(k)) m.set(k,[]); m.get(k).push(p); });
+  grupos = [...m].sort((a,b)=> S.of ? a[0].localeCompare(b[0]) : cmpOf(a[0],b[0]));
+  const max = Math.max(...grupos.map(g=>g[1].length));
+  if(grupos.length===1) S.abiertos.add(grupos[0][0]);
+  else grupos.unshift([!S.of ? 'TODAS LAS OFERTAS' : S.cat==='DERMO' ? 'TODOS LOS LABORATORIOS' : 'TODOS LOS DEPARTAMENTOS', f]);
+  $('list').innerHTML = grupos.map(([k,it],i)=>{
+    const ab = S.abiertos.has(k);
+    return `<div class="fab-card${ab?' open':''}"><div class="fab-head" data-i="${i}" role="button" tabindex="0" aria-expanded="${ab}"><div class="fab-main"><div class="fab-name">${esc(k)}</div><div class="fab-bar-track"><div class="fab-bar-fill" style="width:${Math.min(100,Math.max(4,Math.round(it.length/max*100)))}%"></div></div></div><div class="fab-counts"><div class="fab-count">${it.length}<span>prod.</span></div></div><div class="fab-chevron"></div></div><div class="fab-detail">${ab?filas(it,0):''}</div></div>`;
+  }).join('');
+}
+function cambio(){ S.abiertos.clear(); filtros(); render(); }
+function alternar(h){
+  const [k,it] = grupos[+h.dataset.i], ab = !S.abiertos.has(k);
+  ab ? S.abiertos.add(k) : S.abiertos.delete(k);
+  h.parentNode.classList.toggle('open',ab); h.setAttribute('aria-expanded',ab);
+  h.nextElementSibling.innerHTML = ab ? filas(it,0) : ''; // los productos se dibujan recién al abrir
+}
+$('list').addEventListener('click', e=>{ const h=e.target.closest('.fab-head'); if(h) return alternar(h);
+  const b=e.target.closest('button.mas');
+  if(b){ const it = grupos[+b.closest('.fab-card').firstElementChild.dataset.i][1]; b.outerHTML = filas(it, +b.dataset.desde); }
+});
+$('list').addEventListener('keydown', e=>{ const h=e.target.closest('.fab-head'); if(h && (e.key==='Enter'||e.key===' ')){ e.preventDefault(); alternar(h); } });
+$('dep').onchange = ()=>{ S.dep=$('dep').value; cambio(); };
+$('oferta').onchange = ()=>{ S.of=$('oferta').value; cambio(); };
+$('scanBtn').onclick = ()=>openScanner(t=>{ $('q').value=t; S.q=t.trim(); render(); });
+$('q').oninput = ()=>{ S.q=$('q').value.trim(); render(); };
+
+$('bajar').onclick = ()=>{
+  const c = v=>{ v=String(v==null?'':v); return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v; };
+  const fe = n=>n?dm(n)+'/'+Math.floor(n/10000):'';
+  const L = [['Rubro','Categoria','Departamento','Codigo de Barras','Producto','Oferta','Desde','Hasta'],
+    ...filtrados().map(p=>[p.rubro,p.cat,p.dep,p.ean,p.nom,p.of,fe(p.ini),fe(p.fin)])];
+  if(L.length<2) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\uFEFF'+L.map(r=>r.map(c).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
+  a.download = 'dinamicas_'+norm(D.mes).replace(/\s+/g,'_')+'.csv';
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+filtros(); render();
+}
+
+// ---- cambio de pantalla (el botón "atrás" del celular también funciona) ----
+let scrollSurtido = 0, venimosDelSurtido = false;
+function mostrarVista(){
+  const of = location.hash === '#ofertas';
+  document.getElementById('vistaSurtido').hidden = of;
+  document.getElementById('vistaOfertas').hidden = !of;
+  document.getElementById('volverBtn').hidden = !of;
+  document.getElementById('titulo').textContent = of ? 'Ofertas del mes' : 'Surtido Eficiente';
+  document.getElementById('subtitulo').textContent = of && tituloOfertas ? tituloOfertas : 'OpenFarma';
+  window.scrollTo(0, of ? 0 : scrollSurtido);
+}
+document.getElementById('ofertasBtn').addEventListener('click', ()=>{ scrollSurtido = window.scrollY; venimosDelSurtido = true; location.hash = 'ofertas'; });
+document.getElementById('volverBtn').addEventListener('click', ()=>{ if(venimosDelSurtido) history.back(); else location.hash = ''; });
+window.addEventListener('hashchange', mostrarVista);
+mostrarVista();
+
+// ---- tema claro / oscuro ----
+document.getElementById('themeBtn').addEventListener('click', ()=>{
+  const root = document.documentElement;
+  const actual = root.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  root.dataset.theme = actual === 'dark' ? 'light' : 'dark';
+  try{ localStorage.setItem('surtido-tema', root.dataset.theme); }catch(e){}
+});
 </script>
 </body>
 </html>
